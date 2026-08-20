@@ -1,0 +1,1678 @@
+node_modules/
+.env
+.DS_Store
+npm-debug.log*
+
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --panel2: #1f2937;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --gold: #facc15;
+  --blue: #60a5fa;
+  --green: #34d399;
+  --red: #fb7185;
+  --purple: #c084fc;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #1e3a8a 0, var(--bg) 44%, #020617 100%);
+  color: var(--text);
+  font-family: Arial, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: var(--gold);
+  color: #111827;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(250, 204, 21, 0.12); }
+button:active { transform: scale(0.97); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+input, select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  background: #0b1220;
+  color: var(--text);
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.18);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #334155;
+  text-align: left;
+}
+
+th {
+  color: var(--gold);
+  background: #0b1220;
+  position: sticky;
+  top: 0;
+}
+
+tr.player-row { cursor: pointer; }
+tr.player-row:hover { background: rgba(96, 165, 250, 0.10); }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px clamp(14px, 4vw, 42px);
+  background: rgba(15, 23, 42, 0.88);
+  border-bottom: 3px solid rgba(250, 204, 21, 0.9);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar h1 {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-size: clamp(22px, 4vw, 38px);
+}
+
+.topbar p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+main {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 34px);
+}
+
+.screen { display: none; }
+.screen.visible { display: block; }
+
+.hero-card, .card {
+  background: linear-gradient(180deg, rgba(31, 41, 55, 0.96), rgba(17, 24, 39, 0.96));
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: clamp(16px, 3vw, 28px);
+}
+
+.hero-card {
+  max-width: 720px;
+  margin: 5vh auto;
+  text-align: center;
+}
+
+.hero-card h2 { color: var(--gold); font-size: clamp(28px, 6vw, 48px); margin: 0 0 8px; }
+.hero-card p { color: var(--muted); line-height: 1.6; }
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #0b1220;
+  border-radius: 16px;
+  padding: 8px;
+  margin: 20px 0;
+}
+
+.tabs button {
+  background: transparent;
+  color: var(--muted);
+}
+
+.tabs button.active {
+  background: var(--gold);
+  color: #111827;
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 16px;
+}
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  grid-column: span 1;
+}
+
+.player-card h2 { margin: 0 0 6px; }
+.player-card p { margin: 5px 0; color: var(--muted); }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 86px;
+  height: 86px;
+  border-radius: 22px;
+  background: #0b1220;
+  border: 2px solid var(--gold);
+  font-size: 44px;
+}
+
+.big-number {
+  font-size: clamp(38px, 8vw, 72px);
+  color: var(--gold);
+  font-weight: 900;
+  line-height: 1;
+  word-break: break-word;
+}
+
+.click-button {
+  width: 100%;
+  min-height: 92px;
+  margin-top: 12px;
+  border-radius: 999px;
+  font-size: clamp(22px, 5vw, 36px);
+  border: 5px solid rgba(255, 255, 255, 0.2);
+  background: radial-gradient(circle, #fde047, #f59e0b);
+}
+
+.upgrades-card {
+  display: grid;
+  gap: 10px;
+}
+
+.progress-card { grid-column: span 3; }
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 12px 16px;
+  align-items: center;
+}
+.stat-grid span { color: var(--muted); }
+.stat-grid b { color: var(--gold); }
+
+.ascension-card, .admin-card, .two-columns {
+  margin-top: 16px;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+}
+.wrap { flex-wrap: wrap; }
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 16px;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wide-input { margin-bottom: 12px; }
+
+.table-scroll {
+  max-height: 500px;
+  overflow: auto;
+  border: 1px solid #334155;
+  border-radius: 14px;
+}
+
+.message-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.messages-list {
+  display: grid;
+  gap: 10px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+.message, .result-card, .profile-row {
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.message b, .gold { color: var(--gold); }
+.message p { margin: 6px 0 0; color: var(--text); }
+.small { color: var(--muted); font-size: 14px; }
+.status { min-height: 22px; color: var(--muted); }
+.status.good { color: var(--green); }
+.status.bad { color: var(--red); }
+
+.pill {
+  border: 1px solid #334155;
+  background: #0b1220;
+  border-radius: 999px;
+  padding: 8px 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #475569;
+}
+
+.danger {
+  background: var(--red);
+  color: #111827;
+}
+
+.gold-button {
+  background: linear-gradient(135deg, #fde047, #fb923c);
+}
+
+.hidden { display: none !important; }
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr repeat(4, auto);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.search-results {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.result-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-card button { padding: 8px 12px; }
+
+#profileModal {
+  width: min(680px, calc(100vw - 24px));
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: 22px;
+  padding: 0;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+#profileModal::backdrop { background: rgba(0, 0, 0, 0.7); }
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #334155;
+}
+.modal-header h2 { color: var(--gold); margin: 0; }
+#profileContent { padding: 20px; display: grid; gap: 10px; }
+.profile-row { display: flex; justify-content: space-between; gap: 12px; }
+.profile-row span:first-child { color: var(--muted); }
+
+@media (max-width: 980px) {
+  .dashboard-grid, .two-columns { grid-template-columns: 1fr; }
+  .progress-card { grid-column: span 1; }
+  .stat-grid { grid-template-columns: 1fr auto; }
+  .admin-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .top-actions { width: 100%; justify-content: space-between; }
+  .tabs { grid-template-columns: 1fr; }
+  .player-card { align-items: flex-start; }
+  .avatar { flex-basis: 64px; height: 64px; font-size: 34px; border-radius: 18px; }
+  .message-form { grid-template-columns: 1fr; }
+  .button-row button, .admin-grid button { width: 100%; }
+  .admin-grid { grid-template-columns: 1fr; }
+  th, td { padding: 10px 8px; font-size: 14px; }
+}
+
+const state = {
+  token: localStorage.getItem('koc_online_token') || '',
+  me: null,
+  leaderboard: [],
+  selectedAdminPlayerId: ''
+};
+
+const $ = (id) => document.getElementById(id);
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('visible'));
+  $(id).classList.add('visible');
+}
+
+function setStatus(id, text, good = null) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'status' + (good === true ? ' good' : good === false ? ' bad' : '');
+}
+
+function fmt(num) {
+  num = Number(num) || 0;
+  if (num < 1000) return Math.floor(num).toString();
+  if (num >= 1e24) return num.toExponential(2).replace('+', '');
+  const units = [[1e21, 'Sx'], [1e18, 'Qi'], [1e15, 'Qa'], [1e12, 'T'], [1e9, 'B'], [1e6, 'm'], [1e3, 'k']];
+  for (const [value, suffix] of units) {
+    if (num >= value) return (num / value).toFixed(2).replace('.00', '') + suffix;
+  }
+  return Math.floor(num).toString();
+}
+
+async function api(path, options = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (state.token) headers.Authorization = `Bearer ${state.token}`;
+  const response = await fetch(path, { ...options, headers });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || 'Error de conexión.');
+  return data;
+}
+
+function saveToken(token) {
+  state.token = token || '';
+  if (state.token) localStorage.setItem('koc_online_token', state.token);
+  else localStorage.removeItem('koc_online_token');
+}
+
+function selectTab(tab) {
+  $('tabLogin').classList.toggle('active', tab === 'login');
+  $('tabRegister').classList.toggle('active', tab === 'register');
+  $('tabGabriel').classList.toggle('active', tab === 'gabriel');
+  $('loginForm').classList.toggle('hidden', tab !== 'login');
+  $('registerForm').classList.toggle('hidden', tab !== 'register');
+  $('gabrielForm').classList.toggle('hidden', tab !== 'gabriel');
+  setStatus('authMessage', '');
+}
+
+function enterGame(player) {
+  state.me = player;
+  $('logoutBtn').classList.remove('hidden');
+  show('gameScreen');
+  renderMe();
+  refreshAll();
+}
+
+function renderMe() {
+  if (!state.me) return;
+  const p = state.me;
+  const s = p.stats;
+  $('meName').textContent = p.name;
+  $('meRanks').textContent = p.rankText;
+  $('meRankMultiplier').textContent = fmt(p.rankMultiplier);
+  $('clicksText').textContent = s.clicksText || fmt(s.clicks);
+  $('clickPowerText').textContent = p.clickPowerText || fmt(p.clickPower);
+  $('rebirths').textContent = s.rebirths;
+  $('prestige').textContent = s.prestige;
+  $('evolutions').textContent = s.evolutions;
+  $('illuminations').textContent = s.illuminations;
+  $('darknesses').textContent = s.darknesses;
+  $('connectors').textContent = s.connectors;
+  $('illusions').textContent = s.illusions;
+  $('corruptions').textContent = s.corruptions;
+  $('administrators').textContent = `${s.administrators} / 100`;
+
+  $('buySwordBtn').textContent = `Mejorar espada - ${s.swordCostText} clicks`;
+  $('buyStrengthBtn').textContent = `Mejorar fuerza - ${s.strengthCostText} clicks`;
+  const autoCost = 50000 * Math.pow(2, s.autoLevel || 0);
+  $('buyAutoBtn').textContent = s.autoLevel > 0 ? `Mejorar autoclicker - ${fmt(autoCost)}` : `Comprar autoclicker - ${fmt(autoCost)}`;
+
+  $('adminPanel').classList.toggle('hidden', !p.permissions.adminTools);
+}
+
+async function refreshMe() {
+  const data = await api('/api/me');
+  state.me = data.player;
+  renderMe();
+}
+
+async function refreshLeaderboard() {
+  const data = await api('/api/leaderboard');
+  state.leaderboard = data.players;
+  renderLeaderboard(data.players);
+}
+
+async function refreshMessages() {
+  const data = await api('/api/messages');
+  renderMessages(data.messages);
+}
+
+async function refreshAll() {
+  try {
+    $('connectionState').textContent = 'Online';
+    await Promise.all([refreshLeaderboard(), refreshMessages()]);
+  } catch (error) {
+    $('connectionState').textContent = 'Sin conexión';
+  }
+}
+
+function renderLeaderboard(players) {
+  const body = $('leaderboardBody');
+  body.innerHTML = '';
+  if (!players.length) {
+    body.innerHTML = '<tr><td colspan="5">Aún no hay jugadores.</td></tr>';
+    return;
+  }
+  players.forEach((player, index) => {
+    const tr = document.createElement('tr');
+    tr.className = 'player-row';
+    tr.innerHTML = `
+      <td>${index + 1}</td>
+      <td><b>${escapeHtml(player.name)}</b>${player.banned ? ' <span class="small">baneado</span>' : ''}</td>
+      <td>${escapeHtml(player.rankText)}</td>
+      <td>${escapeHtml(player.stats.clicksText)}</td>
+      <td>${player.stats.administrators}</td>
+    `;
+    tr.addEventListener('click', () => openProfile(player.id));
+    body.appendChild(tr);
+  });
+}
+
+function renderMessages(messages) {
+  const list = $('messagesList');
+  list.innerHTML = '';
+  if (!messages.length) {
+    list.innerHTML = '<p class="small">Aún no hay mensajes globales.</p>';
+    return;
+  }
+  messages.forEach(message => {
+    const div = document.createElement('div');
+    div.className = 'message';
+    div.innerHTML = `
+      <b>${escapeHtml(message.from)} [${escapeHtml(message.rankText || 'none')}]</b>
+      <span class="small">${new Date(message.createdAt).toLocaleString()}</span>
+      <p>${escapeHtml(message.text)}</p>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function renderSearchResults(containerId, players, adminMode = false) {
+  const box = $(containerId);
+  box.innerHTML = '';
+  if (!players.length) return;
+  players.forEach(player => {
+    const div = document.createElement('div');
+    div.className = 'result-card';
+    div.innerHTML = `
+      <div>
+        <b>${escapeHtml(player.name)}</b><br>
+        <span class="small">${escapeHtml(player.rankText)} · ${escapeHtml(player.stats.clicksText)} clicks</span>
+      </div>
+      <button>${adminMode ? 'Seleccionar' : 'Ver perfil'}</button>
+    `;
+    div.querySelector('button').addEventListener('click', () => {
+      if (adminMode) {
+        state.selectedAdminPlayerId = player.id;
+        setStatus('adminMessage', `Jugador seleccionado: ${player.name}`, true);
+      } else {
+        openProfile(player.id);
+      }
+    });
+    box.appendChild(div);
+  });
+}
+
+async function openProfile(id) {
+  const data = await api(`/api/player/${id}`);
+  const p = data.player;
+  const s = p.stats;
+  $('profileName').textContent = p.name;
+  $('profileContent').innerHTML = `
+    ${profileRow('Rangos', p.rankText)}
+    ${profileRow('Estado', p.banned ? 'Baneado' : 'Activo')}
+    ${profileRow('Multiplicador de rango', 'x' + fmt(p.rankMultiplier))}
+    ${profileRow('Clicks', s.clicksText)}
+    ${profileRow('Poder por golpe', p.clickPowerText)}
+    ${profileRow('Renacimientos', s.rebirths)}
+    ${profileRow('Prestigio', s.prestige)}
+    ${profileRow('Evoluciones', s.evolutions)}
+    ${profileRow('Iluminaciones', s.illuminations)}
+    ${profileRow('Oscuridades', s.darknesses)}
+    ${profileRow('Conectores', s.connectors)}
+    ${profileRow('Ilusiones', s.illusions)}
+    ${profileRow('Corrupciones', s.corruptions)}
+    ${profileRow('Administradores', s.administrators + ' / 100')}
+    ${profileRow('Autoclicker', s.autoLevel > 0 ? 'Nivel ' + s.autoLevel : 'No comprado')}
+  `;
+  $('profileModal').showModal();
+}
+
+function profileRow(label, value) {
+  return `<div class="profile-row"><span>${escapeHtml(label)}</span><b>${escapeHtml(value)}</b></div>`;
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+async function doClick(times = 1) {
+  try {
+    const data = await api('/api/click', { method: 'POST', body: JSON.stringify({ times }) });
+    state.me = data.player;
+    renderMe();
+  } catch (error) {
+    setStatus('upgradeMessage', error.message, false);
+  }
+}
+
+async function buy(type) {
+  try {
+    const data = await api(`/api/buy/${type}`, { method: 'POST' });
+    state.me = data.player;
+    renderMe();
+    setStatus('upgradeMessage', 'Mejora comprada.', true);
+  } catch (error) {
+    setStatus('upgradeMessage', error.message, false);
+  }
+}
+
+async function ascend(type) {
+  try {
+    const data = await api(`/api/ascend/${type}`, { method: 'POST' });
+    state.me = data.player;
+    renderMe();
+    setStatus('upgradeMessage', data.message || 'Ascensión completada.', true);
+    refreshLeaderboard();
+  } catch (error) {
+    setStatus('upgradeMessage', error.message, false);
+  }
+}
+
+async function adminAction(path, body) {
+  try {
+    if (!state.selectedAdminPlayerId) {
+      setStatus('adminMessage', 'Primero busca y selecciona un jugador.', false);
+      return;
+    }
+    const data = await api(path, { method: 'POST', body: JSON.stringify({ playerId: state.selectedAdminPlayerId, ...body }) });
+    if (data.me) state.me = data.me;
+    renderMe();
+    refreshLeaderboard();
+    setStatus('adminMessage', 'Acción aplicada.', true);
+  } catch (error) {
+    setStatus('adminMessage', error.message, false);
+  }
+}
+
+async function searchPlayers(q, containerId, adminMode = false) {
+  q = q.trim();
+  if (!q) {
+    $(containerId).innerHTML = '';
+    return;
+  }
+  try {
+    const data = await api(`/api/search?q=${encodeURIComponent(q)}`);
+    renderSearchResults(containerId, data.players, adminMode);
+  } catch (error) {
+    $(containerId).innerHTML = `<p class="status bad">${escapeHtml(error.message)}</p>`;
+  }
+}
+
+function parseSignedAmount(text) {
+  const cleaned = String(text || '').trim().replace(',', '.');
+  const match = cleaned.match(/^([+-]?\d+(?:\.\d+)?)(k|m|b|t)?$/i);
+  if (!match) return 0;
+  const multipliers = { k: 1e3, m: 1e6, b: 1e9, t: 1e12 };
+  return Math.trunc(Number(match[1]) * (multipliers[(match[2] || '').toLowerCase()] || 1));
+}
+
+function setupEvents() {
+  $('tabLogin').addEventListener('click', () => selectTab('login'));
+  $('tabRegister').addEventListener('click', () => selectTab('register'));
+  $('tabGabriel').addEventListener('click', () => selectTab('gabriel'));
+
+  $('loginForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+      const data = await api('/api/login', {
+        method: 'POST',
+        body: JSON.stringify({ name: $('loginName').value, password: $('loginPassword').value })
+      });
+      saveToken(data.token);
+      setStatus('authMessage', 'Sesión iniciada.', true);
+      enterGame(data.player);
+    } catch (error) {
+      setStatus('authMessage', error.message, false);
+    }
+  });
+
+  $('registerForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+      const data = await api('/api/register', {
+        method: 'POST',
+        body: JSON.stringify({ name: $('registerName').value, password: $('registerPassword').value })
+      });
+      saveToken(data.token);
+      setStatus('authMessage', 'Cuenta creada.', true);
+      enterGame(data.player);
+    } catch (error) {
+      setStatus('authMessage', error.message, false);
+    }
+  });
+
+  $('gabrielForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+      const data = await api('/api/gabriel-login', {
+        method: 'POST',
+        body: JSON.stringify({ answers: [$('secret1').value, $('secret2').value, $('secret3').value] })
+      });
+      saveToken(data.token);
+      enterGame(data.player);
+    } catch (error) {
+      setStatus('authMessage', error.message, false);
+    }
+  });
+
+  $('logoutBtn').addEventListener('click', async () => {
+    try { await api('/api/logout', { method: 'POST' }); } catch {}
+    saveToken('');
+    state.me = null;
+    $('logoutBtn').classList.add('hidden');
+    show('authScreen');
+  });
+
+  $('clickBtn').addEventListener('click', () => doClick(1));
+  $('buySwordBtn').addEventListener('click', () => buy('sword'));
+  $('buyStrengthBtn').addEventListener('click', () => buy('strength'));
+  $('buyAutoBtn').addEventListener('click', () => buy('auto'));
+  $('resetBtn').addEventListener('click', async () => {
+    if (!confirm('¿Reiniciar tu cuenta desde cero?')) return;
+    const data = await api('/api/reset', { method: 'POST' });
+    state.me = data.player;
+    renderMe();
+  });
+
+  document.querySelectorAll('[data-ascend]').forEach(button => {
+    button.addEventListener('click', () => ascend(button.dataset.ascend));
+  });
+
+  $('refreshLeaderboardBtn').addEventListener('click', refreshLeaderboard);
+  $('playerSearch').addEventListener('input', (event) => searchPlayers(event.target.value, 'searchResults', false));
+  $('adminSearch').addEventListener('input', (event) => searchPlayers(event.target.value, 'adminTargets', true));
+
+  $('rankSetBtn').addEventListener('click', () => adminAction('/api/admin/rank-set', { rank: $('rankSelect').value }));
+  $('rankAddBtn').addEventListener('click', () => adminAction('/api/admin/rank-add', { rank: $('rankSelect').value }));
+  $('rankRemoveBtn').addEventListener('click', () => adminAction('/api/admin/rank-remove', { rank: $('rankSelect').value }));
+  $('banBtn').addEventListener('click', async () => {
+    if (!state.selectedAdminPlayerId) return setStatus('adminMessage', 'Primero selecciona jugador.', false);
+    try {
+      const profile = await api(`/api/player/${state.selectedAdminPlayerId}`);
+      await adminAction('/api/admin/ban', { banned: !profile.player.banned });
+    } catch (error) {
+      setStatus('adminMessage', error.message, false);
+    }
+  });
+
+  $('progressApplyBtn').addEventListener('click', () => {
+    adminAction('/api/admin/progress', {
+      stat: $('progressStatSelect').value,
+      amount: parseSignedAmount($('progressAmount').value)
+    });
+  });
+
+  $('serverMultiplierBtn').addEventListener('click', async () => {
+    try {
+      await api('/api/admin/server-multiplier', {
+        method: 'POST',
+        body: JSON.stringify({ clickMultiplier: Number($('serverMultiplier').value) || 1 })
+      });
+      setStatus('adminMessage', 'Multiplicador del server aplicado.', true);
+      refreshMe();
+    } catch (error) {
+      setStatus('adminMessage', error.message, false);
+    }
+  });
+
+  $('messageForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    try {
+      const data = await api('/api/messages', {
+        method: 'POST',
+        body: JSON.stringify({ text: $('messageInput').value })
+      });
+      $('messageInput').value = '';
+      renderMessages(data.messages);
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+
+  $('closeProfileBtn').addEventListener('click', () => $('profileModal').close());
+}
+
+async function boot() {
+  setupEvents();
+  try {
+    await api('/api/health');
+    $('connectionState').textContent = 'Online';
+  } catch {
+    $('connectionState').textContent = 'Sin conexión';
+  }
+
+  if (state.token) {
+    try {
+      const data = await api('/api/me');
+      enterGame(data.player);
+    } catch {
+      saveToken('');
+      show('authScreen');
+    }
+  } else {
+    show('authScreen');
+  }
+
+  setInterval(() => {
+    if (state.me) {
+      refreshMessages().catch(() => {});
+      refreshLeaderboard().catch(() => {});
+      refreshMe().catch(() => {});
+    }
+  }, 5000);
+
+  setInterval(() => {
+    if (state.me && Number(state.me.stats.autoLevel) > 0) {
+      const amount = Math.min(50, Number(state.me.stats.autoLevel) || 1);
+      doClick(amount).catch(() => {});
+    }
+  }, 2000);
+}
+
+boot();
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Knights of Click Online</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>⚔️ Knights of Click Online</h1>
+      <p>Multijugador global · móvil · tablet · PC</p>
+    </div>
+    <div class="top-actions">
+      <span id="connectionState" class="pill">Conectando...</span>
+      <button id="logoutBtn" class="ghost hidden">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="authScreen" class="screen visible">
+      <div class="hero-card">
+        <h2>Entra al reino</h2>
+        <p>Crea una cuenta online o continúa tu partida. Los nombres solo se bloquean si son exactamente iguales: <b>Mark</b> y <b>mArk</b> pueden existir, pero <b>Mark</b> no puede repetirse.</p>
+
+        <div class="tabs">
+          <button id="tabLogin" class="active">Entrar</button>
+          <button id="tabRegister">Nueva cuenta</button>
+          <button id="tabGabriel">Gabriel</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <input id="loginName" autocomplete="username" placeholder="Nombre exacto">
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Contraseña">
+          <button type="submit">Entrar</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <input id="registerName" autocomplete="username" placeholder="Nombre de jugador">
+          <input id="registerPassword" type="password" autocomplete="new-password" placeholder="Contraseña">
+          <button type="submit">Crear cuenta</button>
+        </form>
+
+        <form id="gabrielForm" class="auth-form hidden">
+          <p class="small">Acceso del creador con preguntas secretas. Las respuestas no se muestran en el navegador.</p>
+          <input id="secret1" placeholder="¿En qué año se creó Knights of Clickers? Fecha completa">
+          <input id="secret2" placeholder="¿Cuál es el juego favorito del creador?">
+          <input id="secret3" placeholder="¿Cómo se llama el creador?">
+          <button type="submit">Entrar como Gabriel</button>
+        </form>
+
+        <p id="authMessage" class="status"></p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="dashboard-grid">
+        <section class="card player-card">
+          <div class="avatar">🛡️</div>
+          <div>
+            <h2 id="meName">Jugador</h2>
+            <p>Rangos: <span id="meRanks" class="gold">none</span></p>
+            <p>Multiplicador de rango: x<span id="meRankMultiplier">1</span></p>
+          </div>
+        </section>
+
+        <section class="card stat-card">
+          <h3>Clicks</h3>
+          <div id="clicksText" class="big-number">0</div>
+          <p>Poder por golpe: <span id="clickPowerText">1</span></p>
+          <button id="clickBtn" class="click-button">🛡️ Click</button>
+        </section>
+
+        <section class="card upgrades-card">
+          <h3>Mejoras</h3>
+          <button id="buySwordBtn">Mejorar espada</button>
+          <button id="buyStrengthBtn">Mejorar fuerza</button>
+          <button id="buyAutoBtn">Comprar autoclicker</button>
+          <button id="resetBtn" class="danger ghost">Reiniciar cuenta</button>
+          <p id="upgradeMessage" class="status"></p>
+        </section>
+
+        <section class="card progress-card">
+          <h3>Progreso</h3>
+          <div class="stat-grid">
+            <span>Renacimientos</span><b id="rebirths">0</b>
+            <span>Prestigio</span><b id="prestige">0</b>
+            <span>Evoluciones</span><b id="evolutions">0</b>
+            <span>Iluminaciones</span><b id="illuminations">0</b>
+            <span>Oscuridades</span><b id="darknesses">0</b>
+            <span>Conectores</span><b id="connectors">0</b>
+            <span>Ilusiones</span><b id="illusions">0</b>
+            <span>Corrupciones</span><b id="corruptions">0</b>
+            <span>Administradores</span><b id="administrators">0 / 100</b>
+          </div>
+        </section>
+      </div>
+
+      <section class="card ascension-card">
+        <h3>Ascensiones</h3>
+        <div class="button-row wrap">
+          <button data-ascend="rebirth">Renacer</button>
+          <button data-ascend="prestige">Prestigio</button>
+          <button data-ascend="evolution">Evolución</button>
+          <button data-ascend="illumination">Iluminación</button>
+          <button data-ascend="darkness">Oscuridad</button>
+          <button data-ascend="connector">Conector</button>
+          <button data-ascend="illusion">Ilusión</button>
+          <button data-ascend="corruption">Corrupción</button>
+          <button data-ascend="administrator">Administrador</button>
+        </div>
+      </section>
+
+      <section id="adminPanel" class="card admin-card hidden">
+        <h3>👑 Panel Admin Online</h3>
+        <p class="small">Los admins, kings y owner pueden dar rangos. <b>Asignar</b> reemplaza rangos. <b>Acumular rango</b> añade otro sin repetir y suma beneficios.</p>
+        <div class="admin-grid">
+          <input id="adminSearch" placeholder="Buscar jugador para admin">
+          <select id="rankSelect">
+            <option value="citizen">citizen</option>
+            <option value="baron">baron</option>
+            <option value="earl">earl</option>
+            <option value="king">king</option>
+            <option value="helper">helper</option>
+            <option value="admin">admin</option>
+          </select>
+          <button id="rankSetBtn">Asignar rango</button>
+          <button id="rankAddBtn" class="gold-button">Acumular rango</button>
+          <button id="rankRemoveBtn" class="ghost">Quitar rango</button>
+          <button id="banBtn" class="danger">Ban / Unban</button>
+        </div>
+        <div class="admin-grid">
+          <select id="progressStatSelect">
+            <option value="rebirths">renacimientos</option>
+            <option value="prestige">prestigio</option>
+            <option value="evolutions">evoluciones</option>
+            <option value="illuminations">iluminaciones</option>
+            <option value="darknesses">oscuridades</option>
+            <option value="connectors">conectores</option>
+            <option value="illusions">ilusiones</option>
+            <option value="corruptions">corrupciones</option>
+            <option value="administrators">administradores</option>
+          </select>
+          <input id="progressAmount" placeholder="+10000 o -10000">
+          <button id="progressApplyBtn">Aplicar progreso</button>
+          <input id="serverMultiplier" placeholder="Multiplicador server">
+          <button id="serverMultiplierBtn">Aplicar multiplicador</button>
+        </div>
+        <div id="adminTargets" class="search-results"></div>
+        <p id="adminMessage" class="status"></p>
+      </section>
+
+      <div class="two-columns">
+        <section class="card leaderboard-card">
+          <div class="card-title-row">
+            <h3>🌍 Clasificación global</h3>
+            <button id="refreshLeaderboardBtn" class="ghost">Actualizar</button>
+          </div>
+          <input id="playerSearch" class="wide-input" placeholder="Buscar jugador por nombre">
+          <div id="searchResults" class="search-results"></div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Jugador</th>
+                  <th>Rangos</th>
+                  <th>Clicks</th>
+                  <th>Admin.</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card chat-card">
+          <h3>🌐 Mensajes globales</h3>
+          <form id="messageForm" class="message-form">
+            <input id="messageInput" placeholder="Mensaje global según tu rango">
+            <button>Enviar</button>
+          </form>
+          <div id="messagesList" class="messages-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="profileModal">
+    <div class="modal-header">
+      <h2 id="profileName">Perfil</h2>
+      <button id="closeProfileBtn" class="ghost">✕</button>
+    </div>
+    <div id="profileContent"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+const express = require('express');
+const cors = require('cors');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const DB_PATH = path.join(__dirname, 'data', 'db.json');
+const PUBLIC_PATH = path.join(__dirname, 'public');
+const SESSION_SECRET = process.env.SESSION_SECRET || 'dev_secret_change_me_knights_of_click';
+
+// IMPORTANTE:
+// Las respuestas reales de Gabriel/Admin NO deben estar escritas aquí.
+// En producción se ponen en Render como variables de entorno:
+// KOC_SECRET_1, KOC_SECRET_2 y KOC_SECRET_3.
+const ADMIN_ANSWERS = [
+  process.env.KOC_SECRET_1,
+  process.env.KOC_SECRET_2,
+  process.env.KOC_SECRET_3
+];
+
+function adminSecretsConfigured() {
+  return ADMIN_ANSWERS.every(answer => typeof answer === 'string' && answer.trim() !== '');
+}
+
+app.use(cors());
+app.use(express.json({ limit: '1mb' }));
+app.use(express.static(PUBLIC_PATH));
+
+const RANK_CONFIG = {
+  citizen: { multiplier: 2, global: false, helperBan: false, adminChat: false, adminTools: false, label: 'Citizen' },
+  baron: { multiplier: 2, global: true, helperBan: false, adminChat: false, adminTools: false, label: 'Baron' },
+  earl: { multiplier: 5, global: false, helperBan: false, adminChat: true, adminTools: false, label: 'Earl' },
+  king: { multiplier: 10, global: true, helperBan: false, adminChat: true, adminTools: true, label: 'King' },
+  helper: { multiplier: 2, global: true, helperBan: true, adminChat: true, adminTools: false, label: 'Helper' },
+  admin: { multiplier: 10, global: true, helperBan: true, adminChat: true, adminTools: true, label: 'Admin' },
+  owner: { multiplier: 15, global: true, helperBan: true, adminChat: true, adminTools: true, label: 'Owner' }
+};
+
+const PROGRESS_STATS = new Set([
+  'rebirths', 'prestige', 'evolutions', 'illuminations', 'darknesses',
+  'connectors', 'illusions', 'corruptions', 'administrators'
+]);
+
+function now() {
+  return Date.now();
+}
+
+function ensureDb() {
+  const dir = path.dirname(DB_PATH);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  if (!fs.existsSync(DB_PATH)) {
+    fs.writeFileSync(DB_PATH, JSON.stringify({ players: [], sessions: [], messages: [], bans: [], serverSettings: { clickMultiplier: 1, updatedAt: 0 } }, null, 2));
+  }
+}
+
+function readDb() {
+  ensureDb();
+  try {
+    const db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
+    db.players ||= [];
+    db.sessions ||= [];
+    db.messages ||= [];
+    db.bans ||= [];
+    db.serverSettings ||= { clickMultiplier: 1, updatedAt: 0 };
+    return db;
+  } catch (error) {
+    console.error('Error leyendo db.json:', error);
+    return { players: [], sessions: [], messages: [], bans: [], serverSettings: { clickMultiplier: 1, updatedAt: 0 } };
+  }
+}
+
+function writeDb(db) {
+  ensureDb();
+  const tempPath = DB_PATH + '.tmp';
+  fs.writeFileSync(tempPath, JSON.stringify(db, null, 2));
+  fs.renameSync(tempPath, DB_PATH);
+}
+
+function cleanName(name) {
+  return String(name || '').trim().slice(0, 24).replace(/[<>]/g, '');
+}
+
+function exactNameExists(db, name) {
+  return db.players.some(player => player.name === name);
+}
+
+function hashText(text, salt = '') {
+  return crypto.createHash('sha256').update(String(text) + ':' + salt + ':' + SESSION_SECRET).digest('hex');
+}
+
+function normalizeSecret(text) {
+  return String(text || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+}
+
+function safeCompare(a, b) {
+  const left = Buffer.from(String(a));
+  const right = Buffer.from(String(b));
+  if (left.length !== right.length) return false;
+  return crypto.timingSafeEqual(left, right);
+}
+
+function answerMatches(input, expected) {
+  return safeCompare(hashText(normalizeSecret(input), 'admin-answer'), hashText(normalizeSecret(expected), 'admin-answer'));
+}
+
+function createId(prefix) {
+  return prefix + '_' + crypto.randomBytes(12).toString('hex');
+}
+
+function createDefaultStats() {
+  return {
+    clicks: 0,
+    basePower: 1,
+    swordCost: 50,
+    strengthBonus: 0,
+    strengthCost: 300,
+    strengthLevel: 0,
+    autoLevel: 0,
+    rebirths: 0,
+    prestige: 0,
+    evolutions: 0,
+    illuminations: 0,
+    darknesses: 0,
+    connectors: 0,
+    illusions: 0,
+    corruptions: 0,
+    administrators: 0
+  };
+}
+
+function displayNumber(num) {
+  num = Number(num) || 0;
+  if (num < 1000) return Math.floor(num).toString();
+  if (num >= 1e24) return num.toExponential(2).replace('+', '');
+  const units = [
+    [1e21, 'Sx'], [1e18, 'Qi'], [1e15, 'Qa'], [1e12, 'T'],
+    [1e9, 'B'], [1e6, 'm'], [1e3, 'k']
+  ];
+  for (const [value, suffix] of units) {
+    if (num >= value) return (num / value).toFixed(2).replace('.00', '') + suffix;
+  }
+  return String(Math.floor(num));
+}
+
+function cap(num) {
+  if (!Number.isFinite(num)) return 1e300;
+  if (num > 1e300) return 1e300;
+  if (num < -1e300) return -1e300;
+  return num;
+}
+
+function safePow(base, exp) {
+  return cap(Math.pow(base, Math.min(700, Math.max(-700, Number(exp) || 0))));
+}
+
+function getRanks(player) {
+  let ranks = Array.isArray(player.ranks) ? player.ranks.filter(rank => RANK_CONFIG[rank]) : [];
+  if (player.name === 'Gabriel' && !ranks.includes('owner')) ranks.unshift('owner');
+  return [...new Set(ranks)];
+}
+
+function getRankText(player) {
+  const ranks = getRanks(player);
+  return ranks.length ? ranks.join(' + ') : 'none';
+}
+
+function getRankMultiplier(player) {
+  const ranks = getRanks(player);
+  if (ranks.length === 0) return 1;
+  return cap(ranks.reduce((total, rank) => total * (RANK_CONFIG[rank]?.multiplier || 1), 1));
+}
+
+function getPermissions(player) {
+  const ranks = getRanks(player);
+  const permissions = { global: false, helperBan: false, adminChat: false, adminTools: false };
+  for (const rank of ranks) {
+    const config = RANK_CONFIG[rank];
+    if (!config) continue;
+    permissions.global ||= config.global;
+    permissions.helperBan ||= config.helperBan;
+    permissions.adminChat ||= config.adminChat;
+    permissions.adminTools ||= config.adminTools;
+  }
+  return permissions;
+}
+
+function calculateClickPower(player, db) {
+  const s = player.stats || createDefaultStats();
+  const base = (Number(s.basePower) || 1) + (Number(s.strengthBonus) || 0);
+  const rebirthMult = 1 + Math.max(0, Number(s.rebirths) || 0) * 0.1;
+  const prestigeMult = safePow(1.5, Number(s.prestige) || 0);
+  const evolutionMult = safePow(4, Number(s.evolutions) || 0);
+  const illuminationMult = safePow(10, Number(s.illuminations) || 0);
+  const darknessMult = safePow(25, Number(s.darknesses) || 0);
+  const connectorMult = safePow(50, Number(s.connectors) || 0);
+  const illusionMult = safePow(100, Number(s.illusions) || 0);
+  const corruptionMult = safePow(250, Number(s.corruptions) || 0);
+  const adminMult = safePow(1000, Number(s.administrators) || 0);
+  const rankMult = getRankMultiplier(player);
+  const serverMult = Number(db.serverSettings?.clickMultiplier) || 1;
+  return Math.max(1, cap(base * rebirthMult * prestigeMult * evolutionMult * illuminationMult * darknessMult * connectorMult * illusionMult * corruptionMult * adminMult * rankMult * serverMult));
+}
+
+function publicPlayer(player, db, includePrivate = false) {
+  const s = player.stats || createDefaultStats();
+  const data = {
+    id: player.id,
+    name: player.name,
+    banned: Boolean(player.banned),
+    ranks: getRanks(player),
+    rankText: getRankText(player),
+    rankMultiplier: getRankMultiplier(player),
+    permissions: getPermissions(player),
+    clickPower: calculateClickPower(player, db),
+    clickPowerText: displayNumber(calculateClickPower(player, db)),
+    stats: {
+      ...s,
+      clicksText: displayNumber(s.clicks || 0),
+      swordCostText: displayNumber(s.swordCost || 50),
+      strengthCostText: displayNumber(s.strengthCost || 300),
+      completionPercent: Math.min(100, Number(s.administrators) || 0)
+    },
+    createdAt: player.createdAt,
+    updatedAt: player.updatedAt
+  };
+  if (includePrivate) data.tokenInfo = 'ok';
+  return data;
+}
+
+function findPlayerById(db, id) {
+  return db.players.find(player => player.id === id);
+}
+
+function findPlayerByNameExact(db, name) {
+  return db.players.find(player => player.name === name);
+}
+
+function auth(req, res, next) {
+  const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+  if (!token) return res.status(401).json({ error: 'Falta iniciar sesión.' });
+  const db = readDb();
+  const session = db.sessions.find(item => item.token === hashText(token, 'session') && item.expiresAt > now());
+  if (!session) return res.status(401).json({ error: 'Sesión caducada. Inicia sesión otra vez.' });
+  const player = findPlayerById(db, session.playerId);
+  if (!player) return res.status(401).json({ error: 'Jugador no encontrado.' });
+  req.db = db;
+  req.session = session;
+  req.player = player;
+  next();
+}
+
+function requireAdminTools(req, res, next) {
+  const permissions = getPermissions(req.player);
+  if (!permissions.adminTools) return res.status(403).json({ error: 'No tienes permisos de admin.' });
+  next();
+}
+
+function createSession(db, player) {
+  const raw = createId('tok');
+  db.sessions = db.sessions.filter(item => item.expiresAt > now() && item.playerId !== player.id);
+  db.sessions.push({
+    playerId: player.id,
+    token: hashText(raw, 'session'),
+    createdAt: now(),
+    expiresAt: now() + 1000 * 60 * 60 * 24 * 30
+  });
+  return raw;
+}
+
+function ensureGabriel(db) {
+  let gabriel = findPlayerByNameExact(db, 'Gabriel');
+  if (!gabriel) {
+    gabriel = {
+      id: createId('player'),
+      name: 'Gabriel',
+      passwordHash: null,
+      ranks: ['owner'],
+      banned: false,
+      stats: createDefaultStats(),
+      createdAt: now(),
+      updatedAt: now()
+    };
+    db.players.push(gabriel);
+  }
+  if (!Array.isArray(gabriel.ranks)) gabriel.ranks = [];
+  if (!gabriel.ranks.includes('owner')) gabriel.ranks.unshift('owner');
+  return gabriel;
+}
+
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, name: 'Knights of Click Online', time: new Date().toISOString() });
+});
+
+app.post('/api/register', (req, res) => {
+  const db = readDb();
+  const name = cleanName(req.body.name);
+  const password = String(req.body.password || '');
+
+  if (!name) return res.status(400).json({ error: 'Escribe un nombre.' });
+  if (name === 'Gabriel') return res.status(403).json({ error: 'Gabriel está reservado. Usa el acceso de preguntas.' });
+  if (password.length < 3) return res.status(400).json({ error: 'La contraseña debe tener mínimo 3 caracteres.' });
+  if (exactNameExists(db, name)) return res.status(409).json({ error: 'Ese nombre exacto ya existe. Puedes usar otra combinación de mayúsculas/minúsculas.' });
+
+  const player = {
+    id: createId('player'),
+    name,
+    passwordHash: hashText(password, 'password'),
+    ranks: [],
+    banned: false,
+    stats: createDefaultStats(),
+    createdAt: now(),
+    updatedAt: now()
+  };
+
+  db.players.push(player);
+  const token = createSession(db, player);
+  writeDb(db);
+
+  res.json({ token, player: publicPlayer(player, db, true) });
+});
+
+app.post('/api/login', (req, res) => {
+  const db = readDb();
+  const name = cleanName(req.body.name);
+  const password = String(req.body.password || '');
+
+  if (name === 'Gabriel') return res.status(403).json({ error: 'Gabriel entra con las 3 preguntas secretas, no con contraseña.' });
+
+  const player = findPlayerByNameExact(db, name);
+  if (!player || !player.passwordHash || !safeCompare(player.passwordHash, hashText(password, 'password'))) {
+    return res.status(401).json({ error: 'Nombre o contraseña incorrectos.' });
+  }
+  if (player.banned) return res.status(403).json({ error: 'Esta cuenta está baneada.' });
+
+  player.updatedAt = now();
+  const token = createSession(db, player);
+  writeDb(db);
+  res.json({ token, player: publicPlayer(player, db, true) });
+});
+
+app.post('/api/gabriel-login', (req, res) => {
+  const db = readDb();
+  const answers = Array.isArray(req.body.answers) ? req.body.answers : [];
+
+  if (!adminSecretsConfigured()) {
+    return res.status(500).json({
+      error: 'Acceso admin no configurado. Faltan KOC_SECRET_1, KOC_SECRET_2 o KOC_SECRET_3 en el servidor.'
+    });
+  }
+
+  const ok = ADMIN_ANSWERS.every((answer, index) => answerMatches(answers[index], answer));
+  if (!ok) return res.status(401).json({ error: 'Alguna respuesta no es correcta.' });
+
+  const gabriel = ensureGabriel(db);
+  gabriel.banned = false;
+  gabriel.updatedAt = now();
+  const token = createSession(db, gabriel);
+  writeDb(db);
+
+  res.json({ token, player: publicPlayer(gabriel, db, true) });
+});
+
+app.post('/api/logout', auth, (req, res) => {
+  req.db.sessions = req.db.sessions.filter(item => item !== req.session);
+  writeDb(req.db);
+  res.json({ ok: true });
+});
+
+app.get('/api/me', auth, (req, res) => {
+  res.json({ player: publicPlayer(req.player, req.db, true) });
+});
+
+app.get('/api/leaderboard', (req, res) => {
+  const db = readDb();
+  const players = db.players
+    .map(player => publicPlayer(player, db))
+    .sort((a, b) => {
+      const sa = a.stats;
+      const sb = b.stats;
+      return (sb.administrators - sa.administrators) ||
+        (sb.corruptions - sa.corruptions) ||
+        (sb.illusions - sa.illusions) ||
+        (sb.connectors - sa.connectors) ||
+        (sb.darknesses - sa.darknesses) ||
+        (sb.illuminations - sa.illuminations) ||
+        (sb.evolutions - sa.evolutions) ||
+        (sb.prestige - sa.prestige) ||
+        (sb.rebirths - sa.rebirths) ||
+        ((sb.clicks || 0) - (sa.clicks || 0));
+    })
+    .slice(0, 100);
+  res.json({ players });
+});
+
+app.get('/api/search', (req, res) => {
+  const db = readDb();
+  const q = String(req.query.q || '').trim().toLowerCase();
+  if (!q) return res.json({ players: [] });
+  const players = db.players
+    .filter(player => player.name.toLowerCase().includes(q))
+    .slice(0, 20)
+    .map(player => publicPlayer(player, db));
+  res.json({ players });
+});
+
+app.get('/api/player/:id', (req, res) => {
+  const db = readDb();
+  const player = findPlayerById(db, req.params.id);
+  if (!player) return res.status(404).json({ error: 'Jugador no encontrado.' });
+  res.json({ player: publicPlayer(player, db) });
+});
+
+app.post('/api/click', auth, (req, res) => {
+  if (req.player.banned) return res.status(403).json({ error: 'Cuenta baneada.' });
+  const times = Math.max(1, Math.min(50, Math.floor(Number(req.body.times) || 1)));
+  const power = calculateClickPower(req.player, req.db);
+  req.player.stats.clicks = cap((Number(req.player.stats.clicks) || 0) + power * times);
+  req.player.updatedAt = now();
+  writeDb(req.db);
+  res.json({ player: publicPlayer(req.player, req.db, true), gained: displayNumber(power * times) });
+});
+
+app.post('/api/buy/:type', auth, (req, res) => {
+  const s = req.player.stats;
+  const type = req.params.type;
+  if (req.player.banned) return res.status(403).json({ error: 'Cuenta baneada.' });
+
+  if (type === 'sword') {
+    const cost = Number(s.swordCost) || 50;
+    if ((Number(s.clicks) || 0) < cost) return res.status(400).json({ error: 'No tienes clicks suficientes.' });
+    s.clicks = cap(s.clicks - cost);
+    s.basePower = (Number(s.basePower) || 1) + 1;
+    s.swordCost = cap(cost * 1.7);
+  } else if (type === 'strength') {
+    const cost = Number(s.strengthCost) || 300;
+    if ((Number(s.clicks) || 0) < cost) return res.status(400).json({ error: 'No tienes clicks suficientes.' });
+    s.clicks = cap(s.clicks - cost);
+    s.strengthLevel = (Number(s.strengthLevel) || 0) + 1;
+    s.strengthBonus = (Number(s.strengthBonus) || 0) + 10;
+    s.strengthCost = cap(cost + 600);
+  } else if (type === 'auto') {
+    const level = Number(s.autoLevel) || 0;
+    const cost = cap(50000 * Math.pow(2, level));
+    if ((Number(s.clicks) || 0) < cost) return res.status(400).json({ error: 'No tienes clicks suficientes.' });
+    s.clicks = cap(s.clicks - cost);
+    s.autoLevel = Math.min(12, level + 1);
+  } else {
+    return res.status(404).json({ error: 'Mejora desconocida.' });
+  }
+
+  req.player.updatedAt = now();
+  writeDb(req.db);
+  res.json({ player: publicPlayer(req.player, req.db, true) });
+});
+
+function resetBasicProgress(s) {
+  s.clicks = 0;
+  s.basePower = 1;
+  s.swordCost = 50;
+  s.strengthBonus = 0;
+  s.strengthCost = 300;
+  s.strengthLevel = 0;
+  s.autoLevel = 0;
+}
+
+app.post('/api/ascend/:type', auth, (req, res) => {
+  const s = req.player.stats;
+  const type = req.params.type;
+  const admin = getPermissions(req.player).adminTools;
+  if (req.player.banned) return res.status(403).json({ error: 'Cuenta baneada.' });
+
+  const rules = {
+    rebirth: { needStat: 'clicks', need: cap(Math.pow(10, 2 * ((Number(s.rebirths) || 0) + 1))), gain: 'rebirths', consume: null, label: 'renacimiento' },
+    prestige: { needStat: 'rebirths', need: 10, gain: 'prestige', consume: 'rebirths', label: 'prestigio' },
+    evolution: { needStat: 'prestige', need: 10, gain: 'evolutions', consume: 'prestige', label: 'evolución' },
+    illumination: { needStat: 'evolutions', need: 10, gain: 'illuminations', consume: 'evolutions', label: 'iluminación' },
+    darkness: { needStat: 'illuminations', need: 10, gain: 'darknesses', consume: 'illuminations', label: 'oscuridad' },
+    connector: { needStat: 'darknesses', need: 10, gain: 'connectors', consume: 'darknesses', label: 'conector' },
+    illusion: { needStat: 'connectors', need: 10, gain: 'illusions', consume: 'connectors', label: 'ilusión' },
+    corruption: { needStat: 'illusions', need: 10, gain: 'corruptions', consume: 'illusions', label: 'corrupción' },
+    administrator: { needStat: 'corruptions', need: 10, gain: 'administrators', consume: 'corruptions', label: 'administrador' }
+  };
+
+  const rule = rules[type];
+  if (!rule) return res.status(404).json({ error: 'Ascensión desconocida.' });
+  if (!admin && (Number(s[rule.needStat]) || 0) < rule.need) {
+    return res.status(400).json({ error: 'No cumples el requisito para ' + rule.label + '.' });
+  }
+
+  resetBasicProgress(s);
+  if (rule.consume) s[rule.consume] = Math.max(0, (Number(s[rule.consume]) || 0) - rule.need);
+  s[rule.gain] = (Number(s[rule.gain]) || 0) + 1;
+  req.player.updatedAt = now();
+  writeDb(req.db);
+  res.json({ player: publicPlayer(req.player, req.db, true), message: 'Has conseguido ' + rule.label + '.' });
+});
+
+app.post('/api/reset', auth, (req, res) => {
+  req.player.stats = createDefaultStats();
+  req.player.updatedAt = now();
+  writeDb(req.db);
+  res.json({ player: publicPlayer(req.player, req.db, true) });
+});
+
+app.get('/api/messages', (req, res) => {
+  const db = readDb();
+  res.json({ messages: db.messages.slice(-50).reverse() });
+});
+
+app.post('/api/messages', auth, (req, res) => {
+  const text = String(req.body.text || '').trim().slice(0, 300);
+  if (!text) return res.status(400).json({ error: 'Mensaje vacío.' });
+  const permissions = getPermissions(req.player);
+  if (!permissions.global) return res.status(403).json({ error: 'Tu rango no permite mensajes globales.' });
+
+  req.db.messages.push({
+    id: createId('msg'),
+    fromId: req.player.id,
+    from: req.player.name,
+    rankText: getRankText(req.player),
+    text,
+    createdAt: now()
+  });
+  req.db.messages = req.db.messages.slice(-100);
+  writeDb(req.db);
+  res.json({ ok: true, messages: req.db.messages.slice(-50).reverse() });
+});
+
+app.post('/api/admin/rank-set', auth, requireAdminTools, (req, res) => {
+  const target = findPlayerById(req.db, req.body.playerId);
+  const rank = String(req.body.rank || '').toLowerCase();
+  if (!target) return res.status(404).json({ error: 'Jugador no encontrado.' });
+  if (!RANK_CONFIG[rank] || rank === 'owner') return res.status(400).json({ error: 'Ese rango no se puede asignar.' });
+  target.ranks = [rank];
+  if (target.name === 'Gabriel' && !target.ranks.includes('owner')) target.ranks.unshift('owner');
+  target.updatedAt = now();
+  writeDb(req.db);
+  res.json({ target: publicPlayer(target, req.db), me: publicPlayer(req.player, req.db, true) });
+});
+
+app.post('/api/admin/rank-add', auth, requireAdminTools, (req, res) => {
+  const target = findPlayerById(req.db, req.body.playerId);
+  const rank = String(req.body.rank || '').toLowerCase();
+  if (!target) return res.status(404).json({ error: 'Jugador no encontrado.' });
+  if (!RANK_CONFIG[rank] || rank === 'owner') return res.status(400).json({ error: 'Ese rango no se puede acumular.' });
+  if (!Array.isArray(target.ranks)) target.ranks = [];
+  if (!target.ranks.includes(rank)) target.ranks.push(rank);
+  target.updatedAt = now();
+  writeDb(req.db);
+  res.json({ target: publicPlayer(target, req.db), me: publicPlayer(req.player, req.db, true) });
+});
+
+app.post('/api/admin/rank-remove', auth, requireAdminTools, (req, res) => {
+  const target = findPlayerById(req.db, req.body.playerId);
+  const rank = String(req.body.rank || '').toLowerCase();
+  if (!target) return res.status(404).json({ error: 'Jugador no encontrado.' });
+  if (!RANK_CONFIG[rank] || rank === 'owner') return res.status(400).json({ error: 'Ese rango no se puede quitar desde aquí.' });
+  target.ranks = (Array.isArray(target.ranks) ? target.ranks : []).filter(item => item !== rank);
+  target.updatedAt = now();
+  writeDb(req.db);
+  res.json({ target: publicPlayer(target, req.db), me: publicPlayer(req.player, req.db, true) });
+});
+
+app.post('/api/admin/ban', auth, requireAdminTools, (req, res) => {
+  const target = findPlayerById(req.db, req.body.playerId);
+  if (!target) return res.status(404).json({ error: 'Jugador no encontrado.' });
+  if (target.name === 'Gabriel') return res.status(400).json({ error: 'Gabriel no puede ser baneado desde el panel.' });
+  target.banned = Boolean(req.body.banned);
+  target.updatedAt = now();
+  writeDb(req.db);
+  res.json({ target: publicPlayer(target, req.db) });
+});
+
+app.post('/api/admin/progress', auth, requireAdminTools, (req, res) => {
+  const target = findPlayerById(req.db, req.body.playerId);
+  const stat = String(req.body.stat || '');
+  const amount = Math.trunc(Number(req.body.amount) || 0);
+  if (!target) return res.status(404).json({ error: 'Jugador no encontrado.' });
+  if (!PROGRESS_STATS.has(stat)) return res.status(400).json({ error: 'Estadística inválida.' });
+  target.stats[stat] = cap((Number(target.stats[stat]) || 0) + amount);
+  target.updatedAt = now();
+  writeDb(req.db);
+  res.json({ target: publicPlayer(target, req.db) });
+});
+
+app.post('/api/admin/server-multiplier', auth, requireAdminTools, (req, res) => {
+  const value = Math.max(1, Math.min(1000000, Number(req.body.clickMultiplier) || 1));
+  req.db.serverSettings.clickMultiplier = value;
+  req.db.serverSettings.updatedAt = now();
+  writeDb(req.db);
+  res.json({ serverSettings: req.db.serverSettings });
+});
+
+app.get('*', (req, res) => {
+  res.sendFile(path.join(PUBLIC_PATH, 'index.html'));
+});
+
+ensureDb();
+const db = readDb();
+ensureGabriel(db);
+writeDb(db);
+
+app.listen(PORT, () => {
+  console.log(`Knights of Click Online activo en http://localhost:${PORT}`);
+});
+
+{
+  "players": [],
+  "sessions": [],
+  "messages": [],
+  "bans": [],
+  "serverSettings": {
+    "clickMultiplier": 1,
+    "updatedAt": 0
+  }
+}
+
+services:
+  - type: web
+    name: knights-of-click-online
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: KOC_SECRET_1
+        sync: false
+      - key: KOC_SECRET_2
+        sync: false
+      - key: KOC_SECRET_3
+        sync: false
